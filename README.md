@@ -2,6 +2,8 @@
 
 เว็บแอปสำหรับมหาวิทยาลัย ใช้จัดการหลักสูตร รายวิชา สาขา และคุณวุฒิอาจารย์ รองรับคำขอรหัสวิชา การเทียบโอนรายวิชา การตรวจความซ้ำซ้อนของรายวิชา และการออกรายงาน PDF
 
+**เว็บที่ใช้งานจริง:** https://csprojects.kru.ac.th/cs67/vue/s16/vueproject/
+
 | โฟลเดอร์ | ส่วน | เทคโนโลยี |
 |---|---|---|
 | [`CurriculumandCourse-Vue/`](CurriculumandCourse-Vue) | Frontend | Vue 3 · TypeScript · Vite · Tailwind CSS |
