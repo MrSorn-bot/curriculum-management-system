@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
 import { RouterLink, RouterView, useRoute, useRouter } from 'vue-router'
-import { BookOpen, LayoutDashboard, LogOut, Menu, UserRound, X } from 'lucide-vue-next'
+import { BookOpen, LayoutDashboard, LogIn, LogOut, Menu, UserRound, X } from 'lucide-vue-next'
 import { useAuthStore } from '@/stores/auth'
 import { resolveBackendUrl } from '@/config/apiConfig'
 
@@ -18,6 +18,8 @@ const navItems = [
   { to: '/browse/course-comparisons', label: 'เอกสารเทียบหลักสูตร' },
   { to: '/browse/lecturers', label: 'อาจารย์' },
 ]
+
+const isLoggedIn = computed(() => authStore.isLoggedIn)
 
 const canManage = computed(() =>
   (authStore.user?.roles ?? []).some((role) => role === 'Staff' || role === 'Admin'),
@@ -78,6 +80,15 @@ const logout = async () => {
             <span>หน้าจัดการ</span>
           </RouterLink>
           <RouterLink
+            v-if="!isLoggedIn"
+            to="/login"
+            class="inline-flex min-h-10 items-center gap-2 rounded-lg bg-blue-800 px-4 text-base font-semibold text-white transition hover:bg-blue-900"
+          >
+            <LogIn :size="17" aria-hidden="true" />
+            <span>เข้าสู่ระบบ</span>
+          </RouterLink>
+          <RouterLink
+            v-if="isLoggedIn"
             to="/profile"
             class="hidden min-h-10 max-w-40 items-center gap-2 rounded-lg px-2 text-base font-medium text-slate-700 hover:bg-slate-100 xl:inline-flex"
           >
@@ -98,6 +109,7 @@ const logout = async () => {
             <span class="hidden sm:inline">เมนู</span>
           </button>
           <button
+            v-if="isLoggedIn"
             class="hidden min-h-10 items-center gap-2 rounded-lg px-3 text-base font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 xl:inline-flex"
             type="button"
             @click="logout"
@@ -126,10 +138,10 @@ const logout = async () => {
         <RouterLink v-if="canManage" to="/dashboard" class="rounded-lg px-3 py-2.5 font-medium text-blue-800 hover:bg-blue-50">
           หน้าจัดการ
         </RouterLink>
-        <RouterLink to="/profile" class="rounded-lg px-3 py-2.5 font-medium text-slate-700 hover:bg-slate-100">
+        <RouterLink v-if="isLoggedIn" to="/profile" class="rounded-lg px-3 py-2.5 font-medium text-slate-700 hover:bg-slate-100">
           {{ displayName }}
         </RouterLink>
-        <button class="rounded-lg px-3 py-2.5 text-left font-medium text-slate-600 hover:bg-slate-100" type="button" @click="logout">
+        <button v-if="isLoggedIn" class="rounded-lg px-3 py-2.5 text-left font-medium text-slate-600 hover:bg-slate-100" type="button" @click="logout">
           ออกจากระบบ
         </button>
       </nav>

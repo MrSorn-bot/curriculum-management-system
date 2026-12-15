@@ -91,6 +91,11 @@ const handleLogin = async () => {
           สมัครสมาชิก
         </RouterLink>
       </p>
+      <p class="mt-2 text-center text-base">
+        <RouterLink class="font-medium text-slate-600 underline-offset-2 hover:text-blue-800 hover:underline" to="/browse">
+          ดูข้อมูลหลักสูตรโดยไม่ต้องเข้าสู่ระบบ
+        </RouterLink>
+      </p>
     </section>
   </main>
 </template>

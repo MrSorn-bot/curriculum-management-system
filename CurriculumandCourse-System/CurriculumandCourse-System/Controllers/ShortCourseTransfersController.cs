@@ -11,7 +11,7 @@ namespace CurriculumandCourse_System.Controllers;
 // exception handler in Program.cs, with the same { message } body as before.
 [ApiController]
 [Route("api/[controller]")]
-[Authorize(Policy = AppPolicies.ReadOnly)]
+[Authorize(Policy = AppPolicies.PublicRead)]
 public sealed class ShortCourseTransfersController(IShortCourseTransferService service) : ControllerBase
 {
     [HttpGet]

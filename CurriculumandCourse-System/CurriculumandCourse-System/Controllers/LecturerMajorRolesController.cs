@@ -9,7 +9,7 @@ namespace CurriculumandCourse_System.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
-[Authorize(Policy = AppPolicies.ReadOnly)]
+[Authorize(Policy = AppPolicies.PublicRead)]
 public sealed class LecturerMajorRolesController : ControllerBase
 {
     private readonly ILecturerMajorRoleService _service;

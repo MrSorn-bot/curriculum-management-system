@@ -11,7 +11,7 @@ namespace CurriculumandCourse_System.Controllers;
 // exception handler in Program.cs; only responses that differ from it are caught here.
 [ApiController]
 [Route("api/[controller]")]
-[Authorize(Policy = AppPolicies.ReadOnly)]
+[Authorize(Policy = AppPolicies.PublicRead)]
 public sealed class MajorMastersController(IMajorMasterService service) : ControllerBase
 {
     [HttpGet]

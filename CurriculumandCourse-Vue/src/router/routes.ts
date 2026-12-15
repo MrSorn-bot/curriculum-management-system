@@ -281,7 +281,8 @@ const routes = [
   {
     path: '/browse',
     component: UserLayout,
-    meta: { requiresAuth: true, roles: ['User', 'Staff', 'Admin'] },
+    // หน้าเว็บสาธารณะ: ดูข้อมูลได้โดยไม่ต้องล็อกอิน
+    meta: { public: true },
     children: [
       { path: '', name: 'browse-home', component: () => import('@/views/user/UserHomeView.vue') },
       {
@@ -358,7 +359,8 @@ router.beforeEach(async (to) => {
   }
 
   if (to.meta.requiresAuth && !authStore.isLoggedIn) {
-    return '/login'
+    // ผู้ที่ยังไม่ล็อกอินและเปิดหน้าแรก ให้ไปหน้าเว็บสาธารณะแทนหน้าล็อกอิน
+    return to.path === '/' || to.name === 'dashboard' ? '/browse' : '/login'
   }
 
   const allowedRoles = to.meta.roles as string[] | undefined

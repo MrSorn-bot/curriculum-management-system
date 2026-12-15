@@ -109,6 +109,9 @@ builder.Services.AddAuthorization(options =>
             AppRoles.Staff,
             AppRoles.Admin));
 
+    options.AddPolicy(AppPolicies.PublicRead, policy =>
+        policy.RequireAssertion(_ => true));
+
     options.AddPolicy(AppPolicies.StaffOnly, policy =>
         policy.RequireRole(
             AppRoles.Staff,
