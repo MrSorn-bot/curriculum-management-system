@@ -1,0 +1,14 @@
+# Local editor settings and archives
+/.vscode/
+*.zip
+
+# Vue build output copied into the API's wwwroot
+CurriculumandCourse-System/CurriculumandCourse-System/wwwroot/assets/
+CurriculumandCourse-System/CurriculumandCourse-System/wwwroot/favicon.ico
+CurriculumandCourse-System/CurriculumandCourse-System/wwwroot/index.html
+
+# Files users upload at runtime
+CurriculumandCourse-System/CurriculumandCourse-System/wwwroot/uploads/
+
+# Not part of this project
+CurriculumandCourse-System/iot-infographic/
